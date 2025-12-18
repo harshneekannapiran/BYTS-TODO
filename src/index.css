@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+input{
+    background-color: cadetblue;
+    border-radius: 8px;
+    padding:4px;
+    margin-left: 10px;
+    border: 2px solid black ;
+}
+
+button{
+    cursor:pointer;
+    margin-left: 40px;
+    padding:4px;
+    border-radius:8px;
+    background-color: darkgrey;
+    border:2px solid black;
+    width:100px;
+    box-shadow: 4px 2px 10px 0.5px grey;
+    transition: all;
+    transition-duration: 0.2s;}
+    button:active{
+    box-shadow: 4px 2px 10px 0.5px teal;
+}
+
+
+section{
+    margin-top:50px;
+}
+
+h1{
+    text-align: center;
+    font-size: 20px;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}

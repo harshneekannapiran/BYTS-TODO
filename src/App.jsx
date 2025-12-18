@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import Counter from './Counter.jsx';
+import TodoPage from './pages/TodoPage.jsx';
 
 function App() {
   
   return (
     <>
-      <Counter/>
+      <TodoPage/>
 
     </>
   )
