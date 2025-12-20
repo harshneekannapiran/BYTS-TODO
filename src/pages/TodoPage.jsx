@@ -3,14 +3,19 @@ import { useState } from 'react';
 import Card from '../components/Card.jsx';
 
 function TodoPage(){
-
-    const [inputValue,setInputValues]=useState("");
     const [items,setItems]=useState([]);
+    const[title,setTitle]=useState("");
+    const[desc,setDesc]=useState("");
 
     function handleAdd(){
-        if(inputValue.trim()!==""){
-            setItems([...items,inputValue]);
-            setInputValues("");
+        if(title.trim()!=="" && desc.trim()!==""){
+          let obj={
+            title:title,
+            desc:desc
+          };
+            setItems([...items,obj]);
+            setTitle("");
+            setDesc("")
         }  
     }
 
@@ -24,13 +29,39 @@ function TodoPage(){
        setItems(temp);
     }
 
+    function handleEdit(idx){
+      const newTitle=prompt("Enter new title");
+       const newDesc=prompt("Enter new desc");
+      if(newTitle!==null && newTitle.trim()!=="" && newDesc!==null && newDesc.trim()!==""){
+        let temp=[];
+        for(let i=0;i<items.length;i++){
+          if(i==idx){
+           let newObj={
+            title:newTitle,
+            desc:newDesc
+           };
+           temp.push(newObj);
+          }
+          else{
+            temp.push(items[i]);
+          }
+        }
+        setItems(temp);
+      }
+      else{
+        alert("Invalid input field");
+      }
+    }
+
     return(
-        <main className='font-mono w-screen min-h-screen flex flex-col justify-center items-center mt-10 min-h-screen '>
+        <main className='font-mono w-screen min-h-screen flex flex-col justify-center items-center mt-10 '>
             <h1>TODO APP</h1>
 
-          <section>
-                <input type="text" placeholder="Enter your task" value={inputValue} onChange={(e)=>setInputValues(e.target.value)}/>
-                <button style={{ backgroundColor: "rgb(129, 202, 129)" }} onClick={handleAdd}>
+          <section >
+                <input type="text" placeholder="Enter your title" value={title} onChange={(e)=>setTitle(e.target.value)}/>
+
+                 <input type="text" placeholder="Enter your desc" value={desc} onChange={(e)=>setDesc(e.target.value)}/>
+                <button style={{ backgroundColor: "rgb(129, 202, 129)" ,margin:"10px"}} onClick={handleAdd}>
                       ADD
                     </button>
           </section>
@@ -39,8 +70,10 @@ function TodoPage(){
                    return <Card 
                    key={index} 
                    id={index+1}
-                   title={item}
-                   handledelete={handleDelete}
+                   title={item.title}
+                   desc={item.desc}
+                   handleDelete={handleDelete}
+                   handleEdit={handleEdit}
                    />
                 })}
           </section>
