@@ -57,10 +57,9 @@ function TodoPage(){
         <main className='font-mono w-screen min-h-screen flex flex-col justify-center items-center mt-10 '>
             <h1>TODO APP</h1>
 
-          <section >
+          <section style={{display:"flex"}} >
                 <input type="text" placeholder="Enter your title" value={title} onChange={(e)=>setTitle(e.target.value)}/>
-
-                 <input type="text" placeholder="Enter your desc" value={desc} onChange={(e)=>setDesc(e.target.value)}/>
+                 <textarea  rows={5} placeholder="Enter your desc" value={desc} onChange={(e)=>setDesc(e.target.value)}/>
                 <button style={{ backgroundColor: "rgb(129, 202, 129)" ,margin:"10px"}} onClick={handleAdd}>
                       ADD
                     </button>
