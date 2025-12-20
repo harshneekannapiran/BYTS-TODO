@@ -40,7 +40,7 @@ function TodoPage(){
                    key={index} 
                    id={index+1}
                    title={item}
-                   handleDelete={handleDelete}
+                   handledelete={handleDelete}
                    />
                 })}
           </section>
